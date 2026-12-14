@@ -11,7 +11,7 @@
     <header class="app-header">
       <div>
         <h1>To-Do List Tugas Kuliah</h1>
-        <p>Catat tugas, atur prioritas &amp; deadline, dan tandai yang sudah selesai.</p>
+        <p>Catat tugas, mata kuliah, prioritas &amp; deadline, lalu tandai yang selesai.</p>
       </div>
       <span class="counter-pill" id="sisa-tugas">0 tersisa</span>
     </header>
@@ -23,6 +23,11 @@
       </div>
 
       <div class="form-meta-row">
+        <div class="matkul-wrap">
+          <label for="todo-matkul">Mata Kuliah:</label>
+          <input type="text" id="todo-matkul" placeholder="Contoh: Basis Data">
+        </div>
+
         <div class="priority-row">
           <span class="meta-title">Prioritas:</span>
           <label class="radio-option">

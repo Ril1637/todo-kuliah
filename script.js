@@ -2,9 +2,9 @@ const STORAGE_KEY = "todo_kuliah_v1";
 
 // Contoh data awal jika browser masih kosong
 const DEFAULT_TASKS = [
-  { id: 1, judul: "Menyelesaikan laporan praktikum Basis Data", prioritas: "Tinggi", deadline: "2026-12-10", selesai: false },
-  { id: 2, judul: "Membuat slide presentasi kelompok PBO", prioritas: "Sedang", deadline: "2026-12-12", selesai: false },
-  { id: 3, judul: "Push project To-Do List ke GitHub & Vercel", prioritas: "Rendah", deadline: "2026-12-14", selesai: true }
+  { id: 1, judul: "Menyelesaikan laporan praktikum Basis Data", matkul: "Basis Data", prioritas: "Tinggi", deadline: "2026-12-10", selesai: false },
+  { id: 2, judul: "Membuat slide presentasi kelompok PBO", matkul: "PBO", prioritas: "Sedang", deadline: "2026-12-12", selesai: false },
+  { id: 3, judul: "Push project To-Do List ke GitHub & Vercel", matkul: "Pemrograman Web", prioritas: "Rendah", deadline: "2026-12-14", selesai: true }
 ];
 
 function muatData() {
@@ -35,6 +35,7 @@ let filterAktif = "semua";
 
 const todoForm = document.querySelector("#todo-form");
 const todoInput = document.querySelector("#todo-input");
+const todoMatkul = document.querySelector("#todo-matkul");
 const todoDeadline = document.querySelector("#todo-deadline");
 const todoList = document.querySelector("#todo-list");
 const formError = document.querySelector("#form-error");
@@ -92,6 +93,13 @@ function renderTugas() {
     const meta = document.createElement("div");
     meta.className = "meta-badges";
 
+    if (tugas.matkul) {
+      const mk = document.createElement("span");
+      mk.className = "matkul-badge";
+      mk.textContent = "Matkul: " + tugas.matkul;
+      meta.appendChild(mk);
+    }
+
     const prio = document.createElement("span");
     prio.className = "prio-badge badge-" + prioKey;
     prio.textContent = "Prioritas: " + tugas.prioritas;
@@ -128,6 +136,7 @@ function renderTugas() {
 todoForm.addEventListener("submit", function (event) {
   event.preventDefault();
   const judul = todoInput.value.trim();
+  const matkul = todoMatkul.value.trim();
   const radioTerpilih = document.querySelector('input[name="prioritas"]:checked');
 
   if (judul === "") {
@@ -139,6 +148,7 @@ todoForm.addEventListener("submit", function (event) {
   daftarTugas.unshift({
     id: Date.now(),
     judul: judul,
+    matkul: matkul,
     prioritas: radioTerpilih ? radioTerpilih.value : "Sedang",
     deadline: todoDeadline.value || "",
     selesai: false
@@ -146,6 +156,7 @@ todoForm.addEventListener("submit", function (event) {
 
   simpanData();
   todoInput.value = "";
+  todoMatkul.value = "";
   todoDeadline.value = "";
   renderTugas();
 });
